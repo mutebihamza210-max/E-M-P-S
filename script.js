@@ -1,6 +1,8 @@
 const menuToggle = document.querySelector(".menu-toggle");
 const nav = document.querySelector(".nav");
 
+document.documentElement.classList.add("js");
+
 menuToggle.addEventListener("click", () => {
   const isOpen = menuToggle.classList.toggle("open");
   nav.classList.toggle("open", isOpen);
@@ -22,6 +24,108 @@ if (form) {
     const success = form.querySelector(".form-success");
     success.style.display = "block";
     form.reset();
+  });
+}
+
+/* Homepage scroll reveals and impact counters */
+const revealItems = document.querySelectorAll("[data-reveal]");
+const impactSection = document.querySelector(".impact-section");
+const impactCounters = document.querySelectorAll("[data-count]");
+const prefersReducedMotion = window.matchMedia &&
+  window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+if (prefersReducedMotion || typeof IntersectionObserver === "undefined") {
+  revealItems.forEach((item) => item.classList.add("is-revealed"));
+} else {
+  revealItems.forEach((item, index) => {
+    item.style.transitionDelay = `${(index % 3) * 90}ms`;
+  });
+
+  const revealObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("is-revealed");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.14, rootMargin: "0px 0px -35px 0px" });
+
+  revealItems.forEach((item) => revealObserver.observe(item));
+}
+
+const setCountersToFinalValues = () => {
+  impactCounters.forEach((counter) => {
+    counter.textContent = counter.dataset.count;
+  });
+};
+
+if (impactSection && impactCounters.length) {
+  if (prefersReducedMotion || typeof IntersectionObserver === "undefined") {
+    setCountersToFinalValues();
+  } else {
+    const animateCounter = (counter) => {
+      const target = Number(counter.dataset.count);
+      const duration = 1400;
+      const startTime = performance.now();
+      const update = (now) => {
+        const progress = Math.min((now - startTime) / duration, 1);
+        const easedProgress = 1 - Math.pow(1 - progress, 3);
+        counter.textContent = String(Math.round(target * easedProgress));
+        if (progress < 1) requestAnimationFrame(update);
+      };
+      requestAnimationFrame(update);
+    };
+
+    const counterObserver = new IntersectionObserver((entries, observer) => {
+      if (entries.some((entry) => entry.isIntersecting)) {
+        impactCounters.forEach(animateCounter);
+        observer.disconnect();
+      }
+    }, { threshold: 0.35 });
+    counterObserver.observe(impactSection);
+  }
+}
+
+/* Academics image lightbox */
+const academicsMedia = document.querySelector(".academics-hero-media");
+if (academicsMedia) {
+  const academicsImage = academicsMedia.querySelector("[data-lightbox]");
+  const lightbox = document.createElement("div");
+  lightbox.className = "academics-lightbox";
+  lightbox.setAttribute("role", "dialog");
+  lightbox.setAttribute("aria-modal", "true");
+  lightbox.setAttribute("aria-label", "Expanded library image");
+  lightbox.innerHTML = `
+    <button class="academics-lightbox-close" type="button" aria-label="Close expanded image">&times;</button>
+    <img src="${academicsImage.currentSrc || academicsImage.src}" alt="${academicsImage.alt}">
+  `;
+  document.body.appendChild(lightbox);
+
+  const closeLightbox = () => {
+    lightbox.classList.remove("open");
+    document.body.style.overflow = "";
+    academicsMedia.focus();
+  };
+
+  const openLightbox = () => {
+    lightbox.classList.add("open");
+    document.body.style.overflow = "hidden";
+    lightbox.querySelector("button").focus();
+  };
+
+  academicsMedia.addEventListener("click", openLightbox);
+  academicsMedia.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      openLightbox();
+    }
+  });
+  lightbox.querySelector("button").addEventListener("click", closeLightbox);
+  lightbox.addEventListener("click", (event) => {
+    if (event.target === lightbox) closeLightbox();
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && lightbox.classList.contains("open")) closeLightbox();
   });
 }
 
