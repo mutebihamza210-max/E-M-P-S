@@ -1,13 +1,10 @@
-const menuToggle = document.querySelector(".menu-toggle");
-const nav = document.querySelector(".nav");
-
-document.documentElement.classList.add("js");
-
-menuToggle.addEventListener("click", () => {
-  const isOpen = menuToggle.classList.toggle("open");
-  nav.classList.toggle("open", isOpen);
-  menuToggle.setAttribute("aria-expanded", String(isOpen));
-});
+if (menuToggle && nav) {
+    menuToggle.addEventListener("click", () => {
+        const isOpen = menuToggle.classList.toggle("open");
+        nav.classList.toggle("open", isOpen);
+        menuToggle.setAttribute("aria-expanded", String(isOpen));
+    });
+}
 
 document.querySelectorAll(".nav a").forEach((link) => {
   link.addEventListener("click", () => {

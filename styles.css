@@ -827,3 +827,146 @@ body.pt-out {
   .js .scroll-reveal{opacity:1;transform:none;transition:none}
   .welcome-button,.pathway-card,.news-card,.pathway-image img,.news-card-image img{transition:none}
 }
+
+.welcome-hero {
+    background: #fff;
+    min-height: 600px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+}
+
+.welcome-hero-image,
+.welcome-hero-shade {
+    display: none;
+}
+
+.welcome-hero-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 35px;
+    width: 100%;
+    padding-top: 30px;
+    padding-bottom: 30px;
+}
+
+.welcome-hero-student {
+    flex: 1;
+    min-width: 0;
+}
+
+.welcome-hero-student img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 540px;
+    object-fit: contain;
+    border-radius: 12px;
+}
+
+.welcome-hero-copy {
+    flex: 1;
+    min-width: 0;
+    text-align: left;
+}
+
+.welcome-hero-copy h1 {
+    font-size: clamp(36px, 4vw, 60px);
+    line-height: 1.1;
+    color: #153f3d;
+}
+
+.welcome-hero-copy h1 em {
+    color: #f5b942;
+}
+
+.welcome-hero-copy > p {
+    color: #444;
+    line-height: 1.7;
+}
+
+/* Mobile layout */
+@media (max-width: 768px) {
+    .welcome-hero-inner {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .welcome-hero-student img {
+        max-height: 400px;
+    }
+
+    .welcome-hero-copy {
+        text-align: center;
+    }
+
+    .welcome-hero-copy h1 {
+        font-size: 35px;
+    }
+
+    .welcome-actions {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+}
+
+/* Smooth scrolling */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Fade-up animation */
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Hero content */
+.hero-content {
+    animation: fadeUp 1s ease forwards;
+}
+
+/* Hero image */
+.hero-visual {
+    animation: fadeUp 1.2s ease forwards;
+}
+
+/* Button movement */
+.btn {
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+/* Image hover */
+.hero-image-frame img,
+.director-portrait img {
+    transition: transform 0.5s ease;
+}
+
+.hero-image-frame:hover img,
+.director-portrait:hover img {
+    transform: scale(1.04);
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
